@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Validación de autenticidad del Permiso</title>
     <style>
-        /* Todos los estilos anteriores se mantienen igual */
         :root {
             --primary-color: #2d3577;
             --secondary-color: #A51C41;
@@ -121,21 +120,16 @@
             margin-bottom: 30px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
             position: relative;
-            min-height: 400px;
+            min-height: 480px;
         }
         
         .form-step {
-            position: absolute;
-            top: 30px;
-            left: 30px;
-            right: 30px;
+            position: relative;
             transition: opacity 0.3s ease, visibility 0.3s;
         }
         
         .form-step:not(.active) {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+            display: none;
         }
         
         .required-note {
@@ -272,6 +266,7 @@
         .spinner {
             width: 60px;
             height: 60px;
+            margin: 0 auto;
             position: relative;
         }
         
@@ -294,8 +289,6 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
-        /* Se eliminó el .footer-notice original */
         
         .footer-link {
             color: var(--primary-color);
@@ -341,73 +334,68 @@
             }
         }
 
-        /* --- Estilos para el nuevo aviso (reemplaza .footer-notice) --- */
-
+        /* --- Estilos para el aviso --- */
         .aviso-container {
-            display: flex; /* Activa Flexbox para alinear los hijos uno al lado del otro */
-            border: 1px solid var(--medium-gray); /* Borde sutil alrededor */
-            border-radius: 4px; /* Esquinas redondeadas */
-            overflow: hidden; /* Asegura que el contenido no se salga de las esquinas redondeadas */
-            /* margin-top: 30px; (Ya existe un margin-bottom en .form-container) */
-            box-shadow: 0 2px 5px rgba(0,0,0,0.07); /* Sombra suave para darle profundidad */
-            align-items: stretch; /* Hace que ambas secciones tengan la misma altura */
+            display: flex;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+            align-items: stretch;
         }
 
-        /* Sección Izquierda (Roja) */
         .aviso-seccion-icono {
-            background-color: #8C2B41; /* Un color vino/guinda similar al de la imagen */
+            background-color: #8C2B41;
             color: white;
             display: flex;
-            flex-direction: column; /* Apila el icono y el texto verticalmente */
-            justify-content: center; /* Centra verticalmente */
-            align-items: center; /* Centra horizontalmente */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             padding: 20px;
-            min-width: 150px; /* Ancho mínimo para que no se comprima demasiado */
+            min-width: 150px;
             text-align: center;
         }
 
         .aviso-icono-grande {
-            font-family: Georgia, serif; /* Una fuente con una 'i' más estilizada */
+            font-family: Georgia, serif;
             font-size: 40px;
             font-weight: bold;
-            color: #383838; /* Color del icono gris oscuro */
+            color: #383838;
             border: 4px solid #383838;
-            border-radius: 50%; /* Lo hace un círculo perfecto */
+            border-radius: 50%;
             width: 65px;
             height: 65px;
             display: flex;
             justify-content: center;
             align-items: center;
-            line-height: 1; /* Ajuste para centrar la 'i' perfectamente */
-            margin-bottom: 8px; /* Espacio entre el icono y el texto "Avisos" */
+            line-height: 1;
+            margin-bottom: 8px;
         }
 
-        /* Sección Derecha (Gris) */
         .aviso-seccion-texto {
-            background-color: #f0f2f7; /* Usando tu variable de color --light-gray */
-            flex-grow: 1; /* Hace que esta sección ocupe todo el espacio restante */
+            background-color: #f0f2f7;
+            flex-grow: 1;
             display: flex;
-            justify-content: space-between; /* Empuja el texto a la izquierda y el link a la derecha */
-            align-items: center; /* Centra los elementos verticalmente */
+            justify-content: space-between;
+            align-items: center;
             padding: 20px 25px;
-            gap: 20px; /* Espacio entre el texto y el link por si se juntan */
+            gap: 20px;
         }
 
         .aviso-seccion-texto p {
             margin: 0;
             color: var(--dark-gray);
-            flex-grow: 1; /* Permite que el párrafo ocupe el espacio disponible */
+            flex-grow: 1;
         }
 
-        /* Link de la derecha (Icono + Requisitos) */
         .aviso-link-requisitos {
             text-decoration: none;
             color: #333;
             display: flex;
-            flex-direction: column; /* Apila el icono y el texto */
+            flex-direction: column;
             align-items: center;
             text-align: center;
-            min-width: 80px; /* Ancho mínimo */
+            min-width: 80px;
         }
 
         .aviso-icono-pequeno {
@@ -426,13 +414,12 @@
             margin-bottom: 4px;
         }
 
-        /* --- Media Query para Responsividad en Móviles --- */
         @media (max-width: 768px) {
             .aviso-container {
-                flex-direction: column; /* Apila las secciones una encima de la otra en pantallas pequeñas */
+                flex-direction: column;
             }
             .aviso-seccion-texto {
-                flex-direction: column; /* Apila el párrafo y el link de requisitos */
+                flex-direction: column;
                 text-align: center;
             }
         }
@@ -490,7 +477,7 @@
                         </div>
                         
                         <div class="col-6">
-                            </div>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -557,8 +544,9 @@
                     </tbody>
                 </table>
                 
-                <div style="text-align: center; margin-top: 20px;">
+                <div style="text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 10px;">
                     <button onclick="generarPDF()" id="pdf-button" class="btn btn-primary">Generar PDF</button>
+                    <button type="button" id="btn-nueva-consulta" class="btn btn-primary">Nueva consulta</button>
                 </div>
             </div>
         </div>
@@ -577,9 +565,53 @@
                 </a>
             </div>
         </div>
-        </div>
+    </div>
 
     <script>
+        const vehiculos = [
+            {
+                folio: '7490',
+                nvi: '3MUBHFBD9N1142358',
+                marca: 'Vento',
+                tipo: 'NITROX 200',
+                modelo: '2022',
+                motor: '163FMLNA057164',
+                color: 'Naranja/negro',
+                fechaExp: '28/11/2026',
+                fechaCad: '28/12/2026',
+                lugar: 'ESTADO DE MÉXICO'
+            },
+            {
+                folio: '7491', // Cambia este número por el folio definitivo si es distinto
+                nvi: '3SCBRCEEOLI4003771',
+                marca: 'ITALIKA',
+                tipo: 'RC150',
+                modelo: '2020',
+                motor: 'LC162FMJTEO10921',
+                color: 'AZUL/NEGRO',
+                fechaExp: '28/12/2026',
+                fechaCad: '28/01/2027',
+                lugar: 'ESTADO DE MÉXICO'
+            }
+        ];
+
+        function mostrarVehiculo(v) {
+            document.getElementById('display-folio').textContent = v.folio;
+            document.getElementById('display-nvi').textContent = v.nvi;
+            document.getElementById('display-marca').textContent = v.marca;
+            document.getElementById('display-tipo').textContent = v.tipo;
+            document.getElementById('display-modelo').textContent = v.modelo;
+            document.getElementById('display-motor').textContent = v.motor;
+            document.getElementById('display-color').textContent = v.color;
+            document.getElementById('display-fecha-exp').textContent = v.fechaExp;
+            document.getElementById('display-fecha-cad').textContent = v.fechaCad;
+            document.getElementById('display-lugar').textContent = v.lugar;
+        }
+
+        function generarPDF() {
+            window.print();
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             const form = document.getElementById('validation-form');
             const loadingStep = document.getElementById('loading-step');
@@ -587,78 +619,79 @@
             const formStep2 = document.getElementById('form-step2');
             const step1 = document.getElementById('step1');
             const step2 = document.getElementById('step2');
-            
-            // Control de estado inicial
-            const isReload = performance.navigation.type === 1;
-            
-            if (isReload) {
-                // Mostrar Paso 1 si es recarga
-                step1.classList.add('active');
-                formStep1.classList.add('active');
+            const btnNuevaConsulta = document.getElementById('btn-nueva-consulta');
+
+            function irAPaso(numero) {
+                step1.classList.remove('active');
+                step2.classList.remove('active');
+                formStep1.classList.remove('active');
+                formStep2.classList.remove('active');
+                loadingStep.classList.remove('active');
+
+                if (numero === 1) {
+                    step1.classList.add('active');
+                    formStep1.classList.add('active');
+                } else if (numero === 2) {
+                    step2.classList.add('active');
+                    formStep2.classList.add('active');
+                }
+            }
+
+            btnNuevaConsulta.addEventListener('click', function() {
+                history.replaceState(null, '', window.location.pathname);
+                irAPaso(1);
+            });
+
+            // Si la URL incluye ?folio=7491 o #7491, muestra directo la ficha del vehículo
+            const params = new URLSearchParams(window.location.search);
+            const folioUrl = (params.get('folio') || window.location.hash.replace('#', '')).trim();
+            const vehiculoInicial = folioUrl
+                ? vehiculos.find(v => v.folio.toLowerCase() === folioUrl.toLowerCase() || v.nvi.toLowerCase() === folioUrl.toLowerCase())
+                : null;
+
+            if (vehiculoInicial) {
+                mostrarVehiculo(vehiculoInicial);
+                irAPaso(2);
             } else {
-                // Mostrar Paso 2 si es carga inicial
-                step2.classList.add('active');
-                formStep2.classList.add('active');
-            // Rellenar datos de ejemplo
-                document.getElementById('display-folio').textContent = '7490';
-                document.getElementById('display-nvi').textContent = '3MUBHFBD9N1142358';
-                document.getElementById('display-fecha-exp').textContent = '28/11/2026';
-                document.getElementById('display-marca').textContent = 'Vento';
-                document.getElementById('display-tipo').textContent = 'NITROX 200';
-                document.getElementById('display-modelo').textContent = '2022';
-                document.getElementById('display-motor').textContent = '163FMLNA057164';
-                document.getElementById('display-color').textContent = 'Naranja/negro';
-                document.getElementById('display-fecha-cad').textContent = '28/12/2026';
-                document.getElementById('display-lugar').textContent = 'ESTADO DE MÉXICO';
+                irAPaso(1);
             }
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                
+
                 const folio = document.getElementById('folio').value.trim();
-                const niv = document.getElementById('niv').value.trim();
+                const niv = document.getElementById('niv').value.trim().toUpperCase();
                 const fecha = document.getElementById('fecha').value;
-                
+
                 if (!folio || !niv || !fecha) {
                     alert('Por favor complete todos los campos obligatorios.');
                     return;
                 }
-                
-                formStep1.classList.remove('active');
+
+                const vehiculoEncontrado = vehiculos.find(v =>
+                    v.folio === folio || v.nvi.toUpperCase() === niv
+                );
+
+                irAPaso(1);
                 step1.classList.remove('active');
+                formStep1.classList.remove('active');
                 loadingStep.classList.add('active');
                 document.body.style.overflow = 'hidden';
-                
+
                 setTimeout(() => {
                     loadingStep.classList.remove('active');
                     document.body.style.overflow = 'auto';
-                    step2.classList.add('active');
-                    formStep2.classList.add('active');
-                    
-                    // Actualizar datos con la entrada del usuario
-                    document.getElementById('display-folio').textContent = folio;
-                    document.getElementById('display-nvi').textContent = niv;
-                    document.getElementById('display-fecha-exp').textContent = formatDate(fecha);
-                    
-                    // Mantener datos de ejemplo para otros campos
-                    document.getElementById('display-marca').textContent = 'Vento';
-                    document.getElementById('display-tipo').textContent = 'NITROX 200';
-                    document.getElementById('display-modelo').textContent = '2022';
-                    document.getElementById('display-motor').textContent = '163FMLNA057164';
-                    document.getElementById('display-color').textContent = 'Naranja/negro';
-                    document.getElementById('display-fecha-cad').textContent = '19/05/2026';
-                    document.getElementById('display-lugar').textContent = 'ESTADO DE MÉXICO';
-                }, 2000);
+
+                    if (vehiculoEncontrado) {
+                        mostrarVehiculo(vehiculoEncontrado);
+                        history.replaceState(null, '', `?folio=${encodeURIComponent(vehiculoEncontrado.folio)}`);
+                        irAPaso(2);
+                    } else {
+                        alert('No se encontró ningún vehículo con ese Folio o NIV.');
+                        irAPaso(1);
+                    }
+                }, 1200);
             });
-            
-            function formatDate(dateString) {
-                const date = new Date(dateString);
-                return date.toLocaleDateString('es-MX');
-            }
-            
-            function generarPDF() {
-                alert('Generando PDF con la información del permiso...');
-            }
         });
     </script>
 </body>
